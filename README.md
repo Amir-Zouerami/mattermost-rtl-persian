@@ -15,7 +15,8 @@ It adds per-user RTL support, Persian-friendly typography, Persian calendar time
 - ⏳ Adds **relative time** such as `۵ دقیقه پیش`
 - 🔤 Applies a Persian-friendly font
 - 🧑‍💻 Per-user toggle from the Mattermost main menu
-- 🧱 Supports Mattermost messages and common editor areas
+- 🧱 Supports Mattermost messages and common editor areas, including the Mattermost 12 WYSIWYG composer
+- 💬 Supports replies and quote cards from the [Best Reply](https://github.com/arxell/mattermost-plugin-best-reply) plugin
 - 📋 Includes basic RTL improvements for Boards / Focalboard views
 
 ---
@@ -40,12 +41,15 @@ Persian messages are aligned right, while technical content such as code blocks 
 | Package name               | `mattermost-rtl-persian` |
 | License                    | MIT                      |
 | Minimum Mattermost version | 11.0.0                   |
+| Supported release lines    | Mattermost 11 and 12     |
 
 ---
 
 ## 🚀 Installation
 
 ### 1. Build the plugin
+
+Building requires Node.js `20.19+` or `22.12+` (releases are built with Node.js 26).
 
 Clone the repository:
 
@@ -155,13 +159,32 @@ text-align: right;
 
 Neutral messages, such as emoji-only messages, are also handled carefully.
 
+### 💬 Best Reply support
+
+If the [Best Reply](https://github.com/arxell/mattermost-plugin-best-reply) plugin is installed, its replies get the same treatment as normal messages:
+
+- The Persian font applies to the reply text, the quoted card and the quote preview above the composer.
+- A post's direction follows the reply text, not the quoted message.
+- The quoted text picks its own direction, so a Persian reply can sit under an English quote.
+- In right-to-left quotes, `@mentions`, `~channels` and `#hashtags` are wrapped in invisible Unicode isolate characters so the symbol stays in front of the name. Copying text from a quote card copies those characters too.
+
+Best Reply is optional.
+
+### ✍️ Composer
+
+With the Mattermost 12 WYSIWYG editor, each paragraph picks its own direction. The editor is controlled by a Mattermost feature flag.
+
 ### 🧑‍💻 Code-safe formatting
 
 The plugin avoids breaking technical content. Code blocks, inline code, attachments, images, call threads, and reactions remain left-to-right where needed.
 
 ### 🗓️ Persian calendar timestamps
 
-Message timestamps are converted using the Persian calendar via the browser `Intl` API.
+Timestamps of messages containing Persian or other RTL text are converted to the Persian calendar via the browser `Intl` API.
+
+Other messages keep the clock time and gain a relative label, for example `5 minutes ago - 13:45`. Where Mattermost already shows a relative time, such as in threads, only one label is shown.
+
+Follow-up messages grouped under the same author keep Mattermost's own timestamp.
 
 ### ⏳ Relative time
 

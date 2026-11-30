@@ -26,8 +26,11 @@ body.mm-rtl-persian-enabled div[role='list'].innerList {
 	}
 }
 
-body.mm-rtl-persian-enabled .post-message__text,
+body.mm-rtl-persian-enabled :is(.post-message__text, .quoted-reply-post__body),
 body.mm-rtl-persian-enabled .post__permalink,
+body.mm-rtl-persian-enabled .quoted-reply-quote__author,
+body.mm-rtl-persian-enabled .quoted-reply-quote__message,
+body.mm-rtl-persian-enabled .WysiwygEditor .ProseMirror,
 body.mm-rtl-persian-enabled .post__time,
 body.mm-rtl-persian-enabled #post_textbox,
 body.mm-rtl-persian-enabled #reply_textbox,
@@ -69,28 +72,28 @@ body.mm-rtl-persian-enabled .octo-board-body .Person-item {
 	font-family: var(--mm-rtl-persian-font-family);
 }
 
-body.mm-rtl-persian-enabled .post-message__text h1,
-body.mm-rtl-persian-enabled .post-message__text h2,
-body.mm-rtl-persian-enabled .post-message__text h3,
-body.mm-rtl-persian-enabled .post-message__text h4,
-body.mm-rtl-persian-enabled .post-message__text h5,
-body.mm-rtl-persian-enabled .post-message__text h6,
+body.mm-rtl-persian-enabled :is(.post-message__text, .quoted-reply-post__body) h1,
+body.mm-rtl-persian-enabled :is(.post-message__text, .quoted-reply-post__body) h2,
+body.mm-rtl-persian-enabled :is(.post-message__text, .quoted-reply-post__body) h3,
+body.mm-rtl-persian-enabled :is(.post-message__text, .quoted-reply-post__body) h4,
+body.mm-rtl-persian-enabled :is(.post-message__text, .quoted-reply-post__body) h5,
+body.mm-rtl-persian-enabled :is(.post-message__text, .quoted-reply-post__body) h6,
 body.mm-rtl-persian-enabled .markdown__heading {
 	font-family: var(--mm-rtl-persian-font-family) !important;
 }
 
-body.mm-rtl-persian-enabled .post-message__text h1.markdown__heading {
+body.mm-rtl-persian-enabled :is(.post-message__text, .quoted-reply-post__body) h1.markdown__heading {
 	font-weight: 800 !important;
 }
 
-body.mm-rtl-persian-enabled .post-message__text h2.markdown__heading,
-body.mm-rtl-persian-enabled .post-message__text h3.markdown__heading {
+body.mm-rtl-persian-enabled :is(.post-message__text, .quoted-reply-post__body) h2.markdown__heading,
+body.mm-rtl-persian-enabled :is(.post-message__text, .quoted-reply-post__body) h3.markdown__heading {
 	font-weight: 750 !important;
 }
 
-body.mm-rtl-persian-enabled .post-message__text h4.markdown__heading,
-body.mm-rtl-persian-enabled .post-message__text h5.markdown__heading,
-body.mm-rtl-persian-enabled .post-message__text h6.markdown__heading {
+body.mm-rtl-persian-enabled :is(.post-message__text, .quoted-reply-post__body) h4.markdown__heading,
+body.mm-rtl-persian-enabled :is(.post-message__text, .quoted-reply-post__body) h5.markdown__heading,
+body.mm-rtl-persian-enabled :is(.post-message__text, .quoted-reply-post__body) h6.markdown__heading {
 	font-weight: 700 !important;
 }
 
@@ -130,65 +133,65 @@ body.mm-rtl-persian-enabled .post.mm-rtl-persian-post .post-menu {
 	right: auto !important;
 }
 
-body.mm-rtl-persian-enabled .post-message__text,
-body.mm-rtl-persian-enabled .post-message__text p,
-body.mm-rtl-persian-enabled .post-message__text li {
+body.mm-rtl-persian-enabled :is(.post-message__text, .quoted-reply-post__body),
+body.mm-rtl-persian-enabled :is(.post-message__text, .quoted-reply-post__body) p,
+body.mm-rtl-persian-enabled :is(.post-message__text, .quoted-reply-post__body) li {
 	line-height: 2 !important;
 }
 
-body.mm-rtl-persian-enabled .post.mm-rtl-persian-post .post-message__text,
-body.mm-rtl-persian-enabled .post.mm-rtl-persian-post .post-message__text p,
-body.mm-rtl-persian-enabled .post.mm-rtl-persian-post .post-message__text li {
+body.mm-rtl-persian-enabled .post.mm-rtl-persian-post :is(.post-message__text, .quoted-reply-post__body),
+body.mm-rtl-persian-enabled .post.mm-rtl-persian-post :is(.post-message__text, .quoted-reply-post__body) p,
+body.mm-rtl-persian-enabled .post.mm-rtl-persian-post :is(.post-message__text, .quoted-reply-post__body) li {
 	direction: rtl !important;
 	text-align: right !important;
 	unicode-bidi: plaintext !important;
 }
 
-body.mm-rtl-persian-enabled .post.mm-rtl-persian-neutral-post .post-message__text,
-body.mm-rtl-persian-enabled .post.mm-rtl-persian-neutral-post .post-message__text p {
+body.mm-rtl-persian-enabled .post.mm-rtl-persian-neutral-post :is(.post-message__text, .quoted-reply-post__body),
+body.mm-rtl-persian-enabled .post.mm-rtl-persian-neutral-post :is(.post-message__text, .quoted-reply-post__body) p {
 	direction: ltr !important;
 	text-align: right !important;
 	unicode-bidi: isolate !important;
 }
 
 
-body.mm-rtl-persian-enabled .post .post-message__text .mm-rtl-persian-rtl-block,
-body.mm-rtl-persian-enabled .post.mm-rtl-persian-ltr-post .post-message__text .mm-rtl-persian-rtl-block {
+body.mm-rtl-persian-enabled .post :is(.post-message__text, .quoted-reply-post__body) .mm-rtl-persian-rtl-block,
+body.mm-rtl-persian-enabled .post.mm-rtl-persian-ltr-post :is(.post-message__text, .quoted-reply-post__body) .mm-rtl-persian-rtl-block {
 	direction: rtl !important;
 	text-align: right !important;
 	unicode-bidi: plaintext !important;
 }
 
-body.mm-rtl-persian-enabled .post .post-message__text .mm-rtl-persian-ltr-block,
-body.mm-rtl-persian-enabled .post.mm-rtl-persian-post .post-message__text .mm-rtl-persian-ltr-block {
+body.mm-rtl-persian-enabled .post :is(.post-message__text, .quoted-reply-post__body) .mm-rtl-persian-ltr-block,
+body.mm-rtl-persian-enabled .post.mm-rtl-persian-post :is(.post-message__text, .quoted-reply-post__body) .mm-rtl-persian-ltr-block {
 	direction: ltr !important;
 	text-align: left !important;
 	unicode-bidi: plaintext !important;
 }
 
-body.mm-rtl-persian-enabled .post .post-message__text .mm-rtl-persian-neutral-block {
+body.mm-rtl-persian-enabled .post :is(.post-message__text, .quoted-reply-post__body) .mm-rtl-persian-neutral-block {
 	unicode-bidi: isolate !important;
 }
 
-body.mm-rtl-persian-enabled .post .post-message__text .table-responsive.mm-rtl-persian-rtl-block {
+body.mm-rtl-persian-enabled .post :is(.post-message__text, .quoted-reply-post__body) .table-responsive.mm-rtl-persian-rtl-block {
 	direction: rtl !important;
 	text-align: right !important;
 }
 
-body.mm-rtl-persian-enabled .post .post-message__text .table-responsive.mm-rtl-persian-ltr-block {
+body.mm-rtl-persian-enabled .post :is(.post-message__text, .quoted-reply-post__body) .table-responsive.mm-rtl-persian-ltr-block {
 	direction: ltr !important;
 	text-align: left !important;
 }
 
-body.mm-rtl-persian-enabled .post .post-message__text .markdown__table th.mm-rtl-persian-rtl-block,
-body.mm-rtl-persian-enabled .post .post-message__text .markdown__table td.mm-rtl-persian-rtl-block {
+body.mm-rtl-persian-enabled .post :is(.post-message__text, .quoted-reply-post__body) .markdown__table th.mm-rtl-persian-rtl-block,
+body.mm-rtl-persian-enabled .post :is(.post-message__text, .quoted-reply-post__body) .markdown__table td.mm-rtl-persian-rtl-block {
 	direction: rtl !important;
 	text-align: right !important;
 	unicode-bidi: plaintext !important;
 }
 
-body.mm-rtl-persian-enabled .post .post-message__text .markdown__table th.mm-rtl-persian-ltr-block,
-body.mm-rtl-persian-enabled .post .post-message__text .markdown__table td.mm-rtl-persian-ltr-block {
+body.mm-rtl-persian-enabled .post :is(.post-message__text, .quoted-reply-post__body) .markdown__table th.mm-rtl-persian-ltr-block,
+body.mm-rtl-persian-enabled .post :is(.post-message__text, .quoted-reply-post__body) .markdown__table td.mm-rtl-persian-ltr-block {
 	direction: ltr !important;
 	text-align: left !important;
 	unicode-bidi: plaintext !important;
@@ -200,8 +203,8 @@ body.mm-rtl-persian-enabled .post.mm-rtl-persian-post .markdown__link {
 }
 
 /* Restore only unordered Markdown bullets. Do not touch ordered lists. */
-body.mm-rtl-persian-enabled .post.mm-rtl-persian-post .post-message__text ul.markdown__list,
-body.mm-rtl-persian-enabled .post.mm-rtl-persian-post .post-message__text ul {
+body.mm-rtl-persian-enabled .post.mm-rtl-persian-post :is(.post-message__text, .quoted-reply-post__body) ul.markdown__list,
+body.mm-rtl-persian-enabled .post.mm-rtl-persian-post :is(.post-message__text, .quoted-reply-post__body) ul {
 	list-style-type: disc !important;
 	list-style-position: outside !important;
 	padding-right: 1.25em !important;
@@ -211,8 +214,8 @@ body.mm-rtl-persian-enabled .post.mm-rtl-persian-post .post-message__text ul {
 	text-align: right !important;
 }
 
-body.mm-rtl-persian-enabled .post.mm-rtl-persian-post .post-message__text ul.markdown__list > li,
-body.mm-rtl-persian-enabled .post.mm-rtl-persian-post .post-message__text ul > li {
+body.mm-rtl-persian-enabled .post.mm-rtl-persian-post :is(.post-message__text, .quoted-reply-post__body) ul.markdown__list > li,
+body.mm-rtl-persian-enabled .post.mm-rtl-persian-post :is(.post-message__text, .quoted-reply-post__body) ul > li {
 	display: list-item !important;
 	list-style-type: disc !important;
 	padding-right: 0 !important;
@@ -220,8 +223,8 @@ body.mm-rtl-persian-enabled .post.mm-rtl-persian-post .post-message__text ul > l
 }
 
 
-body.mm-rtl-persian-enabled .post .post-message__text ul.markdown__list.mm-rtl-persian-rtl-block,
-body.mm-rtl-persian-enabled .post .post-message__text ul.mm-rtl-persian-rtl-block {
+body.mm-rtl-persian-enabled .post :is(.post-message__text, .quoted-reply-post__body) ul.markdown__list.mm-rtl-persian-rtl-block,
+body.mm-rtl-persian-enabled .post :is(.post-message__text, .quoted-reply-post__body) ul.mm-rtl-persian-rtl-block {
 	list-style-type: disc !important;
 	list-style-position: outside !important;
 	padding-right: 1.25em !important;
@@ -231,8 +234,8 @@ body.mm-rtl-persian-enabled .post .post-message__text ul.mm-rtl-persian-rtl-bloc
 	text-align: right !important;
 }
 
-body.mm-rtl-persian-enabled .post .post-message__text ul.markdown__list.mm-rtl-persian-ltr-block,
-body.mm-rtl-persian-enabled .post .post-message__text ul.mm-rtl-persian-ltr-block {
+body.mm-rtl-persian-enabled .post :is(.post-message__text, .quoted-reply-post__body) ul.markdown__list.mm-rtl-persian-ltr-block,
+body.mm-rtl-persian-enabled .post :is(.post-message__text, .quoted-reply-post__body) ul.mm-rtl-persian-ltr-block {
 	list-style-type: disc !important;
 	list-style-position: outside !important;
 	padding-left: 1.25em !important;
@@ -242,10 +245,10 @@ body.mm-rtl-persian-enabled .post .post-message__text ul.mm-rtl-persian-ltr-bloc
 	text-align: left !important;
 }
 
-body.mm-rtl-persian-enabled .post .post-message__text ul.markdown__list.mm-rtl-persian-rtl-block > li,
-body.mm-rtl-persian-enabled .post .post-message__text ul.mm-rtl-persian-rtl-block > li,
-body.mm-rtl-persian-enabled .post .post-message__text ul.markdown__list.mm-rtl-persian-ltr-block > li,
-body.mm-rtl-persian-enabled .post .post-message__text ul.mm-rtl-persian-ltr-block > li {
+body.mm-rtl-persian-enabled .post :is(.post-message__text, .quoted-reply-post__body) ul.markdown__list.mm-rtl-persian-rtl-block > li,
+body.mm-rtl-persian-enabled .post :is(.post-message__text, .quoted-reply-post__body) ul.mm-rtl-persian-rtl-block > li,
+body.mm-rtl-persian-enabled .post :is(.post-message__text, .quoted-reply-post__body) ul.markdown__list.mm-rtl-persian-ltr-block > li,
+body.mm-rtl-persian-enabled .post :is(.post-message__text, .quoted-reply-post__body) ul.mm-rtl-persian-ltr-block > li {
 	display: list-item !important;
 	list-style-type: disc !important;
 	padding-right: 0 !important;
@@ -258,36 +261,36 @@ body.mm-rtl-persian-enabled .post .post-message__text ul.mm-rtl-persian-ltr-bloc
  * it forced the decimal separator onto the wrong side of the number.
  * Only the list container gets direction/alignment here; list items inherit it.
  */
-body.mm-rtl-persian-enabled .post .post-message__text ol.markdown__list.mm-rtl-persian-rtl-block,
-body.mm-rtl-persian-enabled .post .post-message__text ol.mm-rtl-persian-rtl-block {
+body.mm-rtl-persian-enabled .post :is(.post-message__text, .quoted-reply-post__body) ol.markdown__list.mm-rtl-persian-rtl-block,
+body.mm-rtl-persian-enabled .post :is(.post-message__text, .quoted-reply-post__body) ol.mm-rtl-persian-rtl-block {
 	direction: rtl !important;
 	text-align: right !important;
 	unicode-bidi: plaintext !important;
 }
 
-body.mm-rtl-persian-enabled .post .post-message__text ol.markdown__list.mm-rtl-persian-ltr-block,
-body.mm-rtl-persian-enabled .post .post-message__text ol.mm-rtl-persian-ltr-block {
+body.mm-rtl-persian-enabled .post :is(.post-message__text, .quoted-reply-post__body) ol.markdown__list.mm-rtl-persian-ltr-block,
+body.mm-rtl-persian-enabled .post :is(.post-message__text, .quoted-reply-post__body) ol.mm-rtl-persian-ltr-block {
 	direction: ltr !important;
 	text-align: left !important;
 	unicode-bidi: plaintext !important;
 }
 
-body.mm-rtl-persian-enabled .post .post-message__text ol.markdown__list.mm-rtl-persian-rtl-block > li,
-body.mm-rtl-persian-enabled .post .post-message__text ol.mm-rtl-persian-rtl-block > li {
+body.mm-rtl-persian-enabled .post :is(.post-message__text, .quoted-reply-post__body) ol.markdown__list.mm-rtl-persian-rtl-block > li,
+body.mm-rtl-persian-enabled .post :is(.post-message__text, .quoted-reply-post__body) ol.mm-rtl-persian-rtl-block > li {
 	direction: inherit !important;
 	text-align: inherit !important;
 	unicode-bidi: plaintext !important;
 }
 
-body.mm-rtl-persian-enabled .post .post-message__text ol.markdown__list.mm-rtl-persian-ltr-block > li,
-body.mm-rtl-persian-enabled .post .post-message__text ol.mm-rtl-persian-ltr-block > li {
+body.mm-rtl-persian-enabled .post :is(.post-message__text, .quoted-reply-post__body) ol.markdown__list.mm-rtl-persian-ltr-block > li,
+body.mm-rtl-persian-enabled .post :is(.post-message__text, .quoted-reply-post__body) ol.mm-rtl-persian-ltr-block > li {
 	direction: inherit !important;
 	text-align: inherit !important;
 	unicode-bidi: plaintext !important;
 }
 
 body.mm-rtl-persian-enabled .post.mm-rtl-persian-post blockquote,
-body.mm-rtl-persian-enabled .post.mm-rtl-persian-post .post-message__text blockquote {
+body.mm-rtl-persian-enabled .post.mm-rtl-persian-post :is(.post-message__text, .quoted-reply-post__body) blockquote {
 	border-left: 0 !important;
 	border-right: 2px solid rgba(var(--center-channel-color-rgb), 0.2) !important;
 	text-align: right !important;
@@ -297,7 +300,7 @@ body.mm-rtl-persian-enabled .post.mm-rtl-persian-post .post-message__text blockq
 }
 
 
-body.mm-rtl-persian-enabled .post .post-message__text blockquote.mm-rtl-persian-rtl-block {
+body.mm-rtl-persian-enabled .post :is(.post-message__text, .quoted-reply-post__body) blockquote.mm-rtl-persian-rtl-block {
 	border-left: 0 !important;
 	border-right: 2px solid rgba(var(--center-channel-color-rgb), 0.2) !important;
 	padding-right: 12px !important;
@@ -307,7 +310,7 @@ body.mm-rtl-persian-enabled .post .post-message__text blockquote.mm-rtl-persian-
 	unicode-bidi: plaintext !important;
 }
 
-body.mm-rtl-persian-enabled .post .post-message__text blockquote.mm-rtl-persian-ltr-block {
+body.mm-rtl-persian-enabled .post :is(.post-message__text, .quoted-reply-post__body) blockquote.mm-rtl-persian-ltr-block {
 	border-right: 0 !important;
 	border-left: 2px solid rgba(var(--center-channel-color-rgb), 0.2) !important;
 	padding-left: 12px !important;
@@ -422,16 +425,16 @@ body.mm-rtl-persian-enabled .Kanban code {
  * ordered lists remain ordered and that the decimal separator stays on the
  * correct visual side for each list direction.
  */
-body.mm-rtl-persian-enabled .post .post-message__text ol.markdown__list {
+body.mm-rtl-persian-enabled .post :is(.post-message__text, .quoted-reply-post__body) ol.markdown__list {
 	list-style-type: none !important;
 }
 
-body.mm-rtl-persian-enabled .post .post-message__text ol.markdown__list > li {
+body.mm-rtl-persian-enabled .post :is(.post-message__text, .quoted-reply-post__body) ol.markdown__list > li {
 	display: table-row !important;
 	list-style-type: none !important;
 }
 
-body.mm-rtl-persian-enabled .post .post-message__text ol.markdown__list > li::before {
+body.mm-rtl-persian-enabled .post :is(.post-message__text, .quoted-reply-post__body) ol.markdown__list > li::before {
 	display: table-cell !important;
 	padding-right: 8px;
 	padding-left: 5px;
@@ -441,16 +444,48 @@ body.mm-rtl-persian-enabled .post .post-message__text ol.markdown__list > li::be
 	word-break: keep-all;
 }
 
-body.mm-rtl-persian-enabled .post .post-message__text ol.markdown__list.mm-rtl-persian-rtl-block > li::before,
-body.mm-rtl-persian-enabled .post.mm-rtl-persian-post .post-message__text ol.markdown__list:not(.mm-rtl-persian-ltr-block) > li::before {
+body.mm-rtl-persian-enabled .post :is(.post-message__text, .quoted-reply-post__body) ol.markdown__list.mm-rtl-persian-rtl-block > li::before,
+body.mm-rtl-persian-enabled .post.mm-rtl-persian-post :is(.post-message__text, .quoted-reply-post__body) ol.markdown__list:not(.mm-rtl-persian-ltr-block) > li::before {
 	direction: rtl !important;
 	unicode-bidi: isolate !important;
 }
 
-body.mm-rtl-persian-enabled .post .post-message__text ol.markdown__list.mm-rtl-persian-ltr-block > li::before,
-body.mm-rtl-persian-enabled .post.mm-rtl-persian-ltr-post .post-message__text ol.markdown__list:not(.mm-rtl-persian-rtl-block) > li::before {
+body.mm-rtl-persian-enabled .post :is(.post-message__text, .quoted-reply-post__body) ol.markdown__list.mm-rtl-persian-ltr-block > li::before,
+body.mm-rtl-persian-enabled .post.mm-rtl-persian-ltr-post :is(.post-message__text, .quoted-reply-post__body) ol.markdown__list:not(.mm-rtl-persian-rtl-block) > li::before {
 	direction: ltr !important;
 	unicode-bidi: isolate !important;
+}
+
+/*
+ * Best Reply plugin (com.bestreply.plugin) quote cards. The reply body shares the
+ * message rules above; direction of the quoted text is set from index.ts.
+ */
+body.mm-rtl-persian-enabled .quoted-reply-quote__content {
+	text-align: start;
+}
+
+body.mm-rtl-persian-enabled .quoted-reply-quote__message {
+	line-height: 1.8;
+}
+
+/* Mattermost 12 WYSIWYG composer: each paragraph picks its own direction. */
+body.mm-rtl-persian-enabled .WysiwygEditor .ProseMirror :is(p, h1, h2, h3, h4, h5, h6, li) {
+	unicode-bidi: plaintext;
+	text-align: start;
+}
+
+body.mm-rtl-persian-enabled .WysiwygEditor .ProseMirror pre {
+	direction: ltr;
+	text-align: left;
+}
+
+/*
+ * Mattermost 12 replaced the table-based ordered list with native markers and an
+ * inline padding-left. Restore the table layout that the marker rules above need.
+ */
+body.mm-rtl-persian-enabled .post :is(.post-message__text, .quoted-reply-post__body) ol.markdown__list {
+	display: table !important;
+	padding-left: 0 !important;
 }
 
 form#create_post {

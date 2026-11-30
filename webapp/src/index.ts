@@ -33,8 +33,23 @@ const directionCache = new WeakMap<HTMLElement, DirectionCacheEntry>();
 
 const IGNORED_DIRECTION_SELECTOR = 'pre, code, kbd, samp, script, style';
 
+// Native message text, plus the reply body rendered by the Best Reply plugin.
+const MESSAGE_BODY_SELECTOR = ':is(.post-message__text, .quoted-reply-post__body)';
+const QUOTE_CONTENT_SELECTOR = '.quoted-reply-quote__content';
+const QUOTE_MESSAGE_SELECTOR = '.quoted-reply-quote__message';
+
+// Quote cards are plain text, so mentions, channels and hashtags get the same
+// isolation that Mattermost's link elements get from CSS.
+const LRI = '\u2066';
+const PDI = '\u2069';
+const LTR_REFERENCE_REGEX = /(?<![A-Za-z0-9._/\u2066-])(?:@[A-Za-z0-9]|[~#][A-Za-z])(?:[A-Za-z0-9._-]*[A-Za-z0-9_])?/g;
+const ISOLATED_REFERENCE_REGEX = /\u2066([@~#][A-Za-z0-9._-]+)\u2069/g;
+
+// Matches a clock time such as 10:56, 09.29 or ۱۰:۵۶.
+const CLOCK_TIME_REGEX = /\p{Nd}\s?[:.h]\s?\p{Nd}{2}/u;
+
 const DIRECTION_TARGETS = [
-	'.post-message__text',
+	MESSAGE_BODY_SELECTOR,
 	'#post_textbox',
 	'#reply_textbox',
 	'#edit_textbox',
@@ -65,34 +80,34 @@ const DIRECTION_TARGETS = [
 ];
 
 const BLOCK_DIRECTION_TARGETS = [
-	'.post-message__text > h1',
-	'.post-message__text > h2',
-	'.post-message__text > h3',
-	'.post-message__text > h4',
-	'.post-message__text > h5',
-	'.post-message__text > h6',
-	'.post-message__text > p',
-	'.post-message__text > ul.markdown__list',
-	'.post-message__text > ol.markdown__list',
-	'.post-message__text blockquote',
-	'.post-message__text blockquote p',
-	'.post-message__text .table-responsive',
-	'.post-message__text .markdown__table th',
-	'.post-message__text .markdown__table td',
+	`${MESSAGE_BODY_SELECTOR} > h1`,
+	`${MESSAGE_BODY_SELECTOR} > h2`,
+	`${MESSAGE_BODY_SELECTOR} > h3`,
+	`${MESSAGE_BODY_SELECTOR} > h4`,
+	`${MESSAGE_BODY_SELECTOR} > h5`,
+	`${MESSAGE_BODY_SELECTOR} > h6`,
+	`${MESSAGE_BODY_SELECTOR} > p`,
+	`${MESSAGE_BODY_SELECTOR} > ul.markdown__list`,
+	`${MESSAGE_BODY_SELECTOR} > ol.markdown__list`,
+	`${MESSAGE_BODY_SELECTOR} blockquote`,
+	`${MESSAGE_BODY_SELECTOR} blockquote p`,
+	`${MESSAGE_BODY_SELECTOR} .table-responsive`,
+	`${MESSAGE_BODY_SELECTOR} .markdown__table th`,
+	`${MESSAGE_BODY_SELECTOR} .markdown__table td`,
 ];
 
 const POST_DIRECTION_SCORE_TARGETS = [
-	'.post-message__text > h1',
-	'.post-message__text > h2',
-	'.post-message__text > h3',
-	'.post-message__text > h4',
-	'.post-message__text > h5',
-	'.post-message__text > h6',
-	'.post-message__text > p',
-	'.post-message__text > ul.markdown__list',
-	'.post-message__text > ol.markdown__list',
-	'.post-message__text > blockquote',
-	'.post-message__text > .table-responsive',
+	`${MESSAGE_BODY_SELECTOR} > h1`,
+	`${MESSAGE_BODY_SELECTOR} > h2`,
+	`${MESSAGE_BODY_SELECTOR} > h3`,
+	`${MESSAGE_BODY_SELECTOR} > h4`,
+	`${MESSAGE_BODY_SELECTOR} > h5`,
+	`${MESSAGE_BODY_SELECTOR} > h6`,
+	`${MESSAGE_BODY_SELECTOR} > p`,
+	`${MESSAGE_BODY_SELECTOR} > ul.markdown__list`,
+	`${MESSAGE_BODY_SELECTOR} > ol.markdown__list`,
+	`${MESSAGE_BODY_SELECTOR} > blockquote`,
+	`${MESSAGE_BODY_SELECTOR} > .table-responsive`,
 ];
 
 const PERSIAN_DATE_PARTS_FORMATTER = new Intl.DateTimeFormat('fa-IR-u-ca-persian', {
@@ -262,7 +277,7 @@ function getWeightedPostDirection(messageText: HTMLElement): TextDirection {
 	let inheritedDirection: TextDirection = 'neutral';
 
 	messageText.querySelectorAll<HTMLElement>(POST_DIRECTION_SCORE_TARGETS.join(',')).forEach(element => {
-		if (element.closest('.post-message__text') !== messageText) {
+		if (element.closest(MESSAGE_BODY_SELECTOR) !== messageText) {
 			return;
 		}
 
@@ -354,6 +369,27 @@ function getDirectionalText(element: HTMLElement) {
 	}
 
 	return text.replace(/\s+/g, ' ').trim();
+}
+
+function removeReferenceIsolation(text: string) {
+	return text.replace(ISOLATED_REFERENCE_REGEX, '$1');
+}
+
+// Edits text nodes in place so that React keeps ownership of them.
+function setReferenceIsolation(element: HTMLElement, isolate: boolean) {
+	element.childNodes.forEach(node => {
+		if (node.nodeType !== Node.TEXT_NODE) {
+			return;
+		}
+
+		const current = node.nodeValue ?? '';
+		const plain = removeReferenceIsolation(current);
+		const next = isolate ? plain.replace(LTR_REFERENCE_REGEX, `${LRI}$&${PDI}`) : plain;
+
+		if (next !== current) {
+			node.nodeValue = next;
+		}
+	});
 }
 
 function addClassIfMissing(element: HTMLElement, className: string) {
@@ -535,6 +571,7 @@ class Plugin {
 		this.applyDirectionAttributes(document.body);
 		this.classifyPosts();
 		this.classifyDirectionalBlocks();
+		this.classifyQuotes();
 		this.localizeTimestamps();
 	}
 
@@ -548,7 +585,7 @@ class Plugin {
 
 	private classifyPosts() {
 		document.querySelectorAll<HTMLElement>('.post').forEach(post => {
-			const messageText = post.querySelector<HTMLElement>('.post-message__text');
+			const messageText = post.querySelector<HTMLElement>(MESSAGE_BODY_SELECTOR);
 			const trimmedText = getDirectionalText(messageText ?? post);
 
 			if (!trimmedText) {
@@ -568,13 +605,13 @@ class Plugin {
 	}
 
 	private classifyDirectionalBlocks() {
-		document.querySelectorAll<HTMLElement>('.post-message__text').forEach(messageText => {
+		document.querySelectorAll<HTMLElement>(MESSAGE_BODY_SELECTOR).forEach(messageText => {
 			this.clearListItemDirectionalState(messageText);
 
 			let inheritedDirection: TextDirection = 'neutral';
 
 			messageText.querySelectorAll<HTMLElement>(BLOCK_DIRECTION_TARGETS.join(',')).forEach(element => {
-				if (element.closest('.post-message__text') !== messageText) {
+				if (element.closest(MESSAGE_BODY_SELECTOR) !== messageText) {
 					return;
 				}
 
@@ -598,6 +635,25 @@ class Plugin {
 					inheritedDirection = direction;
 				}
 			});
+		});
+	}
+
+	// Covers quotes in posts, link previews and the composer, so it is not scoped to .post.
+	private classifyQuotes() {
+		document.querySelectorAll<HTMLElement>(QUOTE_CONTENT_SELECTOR).forEach(content => {
+			const message = content.querySelector<HTMLElement>(QUOTE_MESSAGE_SELECTOR);
+			const direction = message ? getTextDirection(removeReferenceIsolation(getDirectionalText(message))) : 'neutral';
+
+			if (message) {
+				setReferenceIsolation(message, direction === 'rtl');
+			}
+
+			if (direction === 'neutral') {
+				removeAttributeIfPresent(content, 'dir');
+				return;
+			}
+
+			setAttributeIfChanged(content, 'dir', direction);
 		});
 	}
 
@@ -690,9 +746,14 @@ class Plugin {
 
 				const originalText = timeElement.dataset.mmRtlPersianOriginalText || timeElement.textContent || '';
 
-				const localizedText = showRelativeTime
-					? `${formatRelativeTime(date, 'en')} - ${originalText}`
-					: originalText;
+				// Thread views already show a relative label ("1 hour ago"), so only a
+				// clock time is worth keeping next to ours.
+				let localizedText = originalText;
+
+				if (showRelativeTime) {
+					const relativeTime = formatRelativeTime(date, 'en');
+					localizedText = CLOCK_TIME_REGEX.test(originalText) ? `${relativeTime} - ${originalText}` : relativeTime;
+				}
 
 				setTextContentIfChanged(timeElement, localizedText);
 				setAttributeIfChanged(timeElement, 'dir', 'ltr');
@@ -720,6 +781,14 @@ class Plugin {
 	}
 
 	private removeGeneratedClasses() {
+		document.querySelectorAll<HTMLElement>(QUOTE_CONTENT_SELECTOR).forEach(content => {
+			removeAttributeIfPresent(content, 'dir');
+		});
+
+		document.querySelectorAll<HTMLElement>(QUOTE_MESSAGE_SELECTOR).forEach(message => {
+			setReferenceIsolation(message, false);
+		});
+
 		document.querySelectorAll<HTMLElement>(GENERATED_CLASS_NAMES.map(className => `.${className}`).join(',')).forEach(element => {
 			element.classList.remove(...GENERATED_CLASS_NAMES);
 		});
