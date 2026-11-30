@@ -12,12 +12,12 @@ jobs:
     release:
         runs-on: ubuntu-latest
         container:
-            image: node:24-alpine
+            image: node:26-alpine
         steps:
-            - uses: actions/checkout@v4
+            - uses: actions/checkout@v7
             - run: npm ci
             - run: npm run pack
-            - uses: softprops/action-gh-release@v1
+            - uses: softprops/action-gh-release@v3
               with:
                   files: dist/mattermost-rtl-persian.tar.gz
                   generate_release_notes: true
